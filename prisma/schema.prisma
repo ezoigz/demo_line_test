@@ -1,13 +1,25 @@
+// ---------------------------------------------------------
+// PRISMA CONFIGURATION (แก้ไขส่วนนี้เพื่อให้รันบน Vercel ได้)
+// ---------------------------------------------------------
+
 generator client {
   provider        = "prisma-client-js"
+  // แก้ไข: เพิ่ม binaryTargets เพื่อให้ Prisma รันได้ทั้งบน Windows/Mac (native) 
+  // และบน Server ของ Vercel (rhel-openssl)
+  binaryTargets   = ["native", "rhel-openssl-1.0.x", "rhel-openssl-3.0.x"]
   previewFeatures = ["jsonProtocol"]
 }
 
 datasource db {
   provider  = "postgresql"
+  // ใช้ค่าจาก Environment Variables ที่ตั้งไว้ใน Vercel Settings
   url       = env("DATABASE_PUBLIC_URL")
   directUrl = env("DATABASE_PUBLIC_URL_NON_POOLING")
 }
+
+// ---------------------------------------------------------
+// DATABASE MODELS (โครงสร้างเดิมของคุณที่ถูกต้องแล้ว)
+// ---------------------------------------------------------
 
 model status {
   status_id   Int     @id @default(autoincrement())
